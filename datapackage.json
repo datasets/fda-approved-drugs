@@ -1,0 +1,238 @@
+{
+  "name": "fda-approved-drugs",
+  "title": "FDA-Approved Drugs (Drugs@FDA)",
+  "description": "Every drug product in Drugs@FDA, the US Food and Drug Administration's database of approved drugs: 52,000 products with brand name, active ingredient, form, strength, sponsor and marketing status, plus approvals per year since 1985. FDA now approves about 700 generic drugs a year, against 59 in 1990.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "FDA approved drugs",
+    "Drugs@FDA",
+    "drug names database",
+    "generic drug approvals by year",
+    "ANDA approvals",
+    "NDA approvals",
+    "brand name and active ingredient list",
+    "prescription drug list",
+    "FDA drug database CSV",
+    "biologics BLA"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "FDA website policies: \"Unless otherwise noted, the contents of the FDA website (www.fda.gov) — both text and graphics — are not copyrighted. They are in the public domain and may be republished, reprinted and otherwise used freely by anyone without the need to obtain permission from FDA.\"",
+      "path": "https://www.fda.gov/about-fda/about-website/website-policies"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Food and Drug Administration, Drugs@FDA data files (zip of tab-delimited tables)",
+      "path": "https://www.fda.gov/media/89850/download"
+    },
+    {
+      "title": "FDA, Drugs@FDA Data Files: description and definitions",
+      "path": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "products": {
+          "key": [
+            "application_number",
+            "product_number"
+          ],
+          "minRows": 45000
+        },
+        "approvals-by-year": {
+          "key": "year",
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "approvals-by-year",
+      "path": "data/approvals-by-year.csv",
+      "title": "Applications first approved each year, by type",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the application's first approval (earliest approved original submission). The current year is incomplete."
+          },
+          {
+            "name": "generic_anda",
+            "type": "integer",
+            "description": "Generic drug applications (ANDAs) first approved."
+          },
+          {
+            "name": "new_drug_nda",
+            "type": "integer",
+            "description": "New drug applications (NDAs) first approved: new medicines, but also new forms, strengths or combinations of existing ones."
+          },
+          {
+            "name": "biologic_bla",
+            "type": "integer",
+            "description": "Biologics licence applications (BLAs) in Drugs@FDA first approved (those regulated by FDA's drug centre)."
+          },
+          {
+            "name": "type_not_recorded",
+            "type": "integer",
+            "description": "Applications approved that year whose type is missing from Drugs@FDA's applications table."
+          },
+          {
+            "name": "total",
+            "type": "integer",
+            "description": "All applications first approved that year."
+          }
+        ]
+      }
+    },
+    {
+      "name": "products",
+      "path": "data/products.csv",
+      "title": "Every product in Drugs@FDA",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "application_number",
+          "product_number"
+        ],
+        "fields": [
+          {
+            "name": "application_number",
+            "type": "string",
+            "description": "FDA application number (six digits)."
+          },
+          {
+            "name": "application_type",
+            "type": "string",
+            "description": "new drug (NDA), generic (ANDA) or biologic (BLA); blank for 11 products whose application type is not recorded."
+          },
+          {
+            "name": "product_number",
+            "type": "string",
+            "description": "Product number within the application (each strength or form is a product)."
+          },
+          {
+            "name": "drug_name",
+            "type": "string",
+            "description": "Brand or proprietary name as listed (for generics, usually the ingredient name)."
+          },
+          {
+            "name": "active_ingredient",
+            "type": "string",
+            "description": "Active ingredient(s)."
+          },
+          {
+            "name": "form",
+            "type": "string",
+            "description": "Dosage form and route, e.g. TABLET;ORAL."
+          },
+          {
+            "name": "strength",
+            "type": "string",
+            "description": "Strength as listed."
+          },
+          {
+            "name": "sponsor",
+            "type": "string",
+            "description": "Company holding the application."
+          },
+          {
+            "name": "marketing_status",
+            "type": "string",
+            "description": "Prescription, Over-the-counter, Discontinued, None (Tentative Approval) or For Further Manufacturing Use."
+          },
+          {
+            "name": "reference_listed_drug",
+            "type": "boolean",
+            "description": "true if FDA lists the product as a reference drug that generics are compared against."
+          },
+          {
+            "name": "application_first_approved",
+            "type": "date",
+            "description": "Date the application was first approved. Blank if Drugs@FDA records no approved original submission (e.g. tentative approvals)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "approvals-by-year",
+      "title": "FDA now approves about 700 generic drugs a year, up from 59 in 1990",
+      "description": "Drug applications first approved by FDA each year: generics (ANDAs) and new drug applications (NDAs). Generic approvals collapsed after the 1989 generic drug scandal and peaked above 800 a year in 2017-2019. The latest year is incomplete.",
+      "resourceName": "approvals-by-year",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "label": "Applications first approved"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "generic_anda",
+            "stroke": "#111827"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "new_drug_nda",
+            "stroke": "#b45309"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2017,
+                "v": 832,
+                "label": "Generics (ANDA)"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "middle"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2005,
+                "v": 74,
+                "label": "New drug applications (NDA)"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "stroke": "#b45309",
+            "dy": -12,
+            "textAnchor": "middle"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+url: https://www.fda.gov/media/89850/download
+bytes: 6131563
+sha256: 1a21a97dd442d4172cf8225f3a34af42d7eff7cb86564dac9ed65043d93432ad
+members: ActionTypes_Lookup.txt, ApplicationDocs.txt, Applications.txt, ApplicationsDocsType_Lookup.txt, Join_Submission_ActionTypes_Lookup.txt, MarketingStatus.txt, MarketingStatus_Lookup.txt, Products.txt, SubmissionClass_Lookup.txt, SubmissionPropertyType.txt, Submissions.txt, TE.txt
