@@ -185,7 +185,11 @@
         },
         "y": {
           "grid": true,
-          "label": "Applications first approved"
+          "label": "Applications approved",
+          "domain": [
+            0,
+            900
+          ]
         },
         "marks": [
           {
