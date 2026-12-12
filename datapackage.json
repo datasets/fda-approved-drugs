@@ -68,7 +68,7 @@
           {
             "name": "year",
             "type": "year",
-            "description": "Year of the application's first approval (earliest approved original submission). The current year is incomplete."
+            "description": "Year of the application's earliest recorded approved original submission. Applications are classed by their current type. The current year is incomplete."
           },
           {
             "name": "generic_anda",
@@ -118,7 +118,7 @@
           {
             "name": "application_type",
             "type": "string",
-            "description": "new drug (NDA), generic (ANDA) or biologic (BLA); blank for 11 products whose application type is not recorded."
+            "description": "Current application type: new drug (NDA), generic (ANDA) or biologic (BLA). Some biologics approved as NDAs were moved to BLAs in 2020. Blank for 11 products whose application type is not recorded."
           },
           {
             "name": "product_number",
@@ -153,17 +153,17 @@
           {
             "name": "marketing_status",
             "type": "string",
-            "description": "Prescription, Over-the-counter, Discontinued, None (Tentative Approval) or For Further Manufacturing Use."
+            "description": "Prescription, Over-the-counter, Discontinued, None (Tentative Approval: approved in principle but not yet allowed on the market, 1,370 products) or For Further Manufacturing Use."
           },
           {
             "name": "reference_listed_drug",
             "type": "boolean",
-            "description": "true if FDA lists the product as a reference drug that generics are compared against."
+            "description": "true if FDA lists the product as a reference drug that generics are compared against; blank for 99 products with an undocumented code in the source."
           },
           {
-            "name": "application_first_approved",
+            "name": "earliest_recorded_approval",
             "type": "date",
-            "description": "Date the application was first approved. Blank if Drugs@FDA records no approved original submission (e.g. tentative approvals)."
+            "description": "Date of the application's earliest approved original submission recorded in Drugs@FDA. For some older applications Drugs@FDA records earlier approved changes, so the true first approval may be earlier. Blank if no approved original is recorded (e.g. tentative approvals)."
           }
         ]
       }
@@ -173,7 +173,7 @@
     {
       "name": "approvals-by-year",
       "title": "FDA now approves about 700 generic drugs a year, up from 59 in 1990",
-      "description": "Drug applications first approved by FDA each year: generics (ANDAs) and new drug applications (NDAs). Generic approvals collapsed after the 1989 generic drug scandal and peaked above 800 a year in 2017-2019. The latest year is incomplete.",
+      "description": "Drug applications approved by FDA each year (earliest recorded approval): generics (ANDAs) and new drug applications (NDAs). Generic approvals collapsed in 1989-90, when a bribery scandal hit FDA's generic drug office, and peaked above 800 a year in 2017-2019. The latest year is incomplete.",
       "resourceName": "approvals-by-year",
       "specType": "plot",
       "spec": {

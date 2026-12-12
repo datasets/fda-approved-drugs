@@ -39,8 +39,8 @@ for p in table("Products.txt"):
         "active_ingredient": " ".join(p["ActiveIngredient"].split()), "form": p["Form"].strip(),
         "strength": " ".join(p["Strength"].split()), "sponsor": " ".join(a.get("SponsorName", "").split()),
         "marketing_status": status.get((p["ApplNo"], p["ProductNo"]), ""),
-        "reference_listed_drug": "true" if p["ReferenceDrug"] == "1" else "false",
-        "application_first_approved": first.get(p["ApplNo"], ""),
+        "reference_listed_drug": {"1": "true", "0": "false"}.get(p["ReferenceDrug"], ""),
+        "earliest_recorded_approval": first.get(p["ApplNo"], ""),
     })
 rows.sort(key=lambda r: (r["application_number"], r["product_number"]))
 with open("data/products.csv", "w", encoding="utf-8", newline="") as f:
