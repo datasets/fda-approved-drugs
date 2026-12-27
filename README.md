@@ -1,4 +1,4 @@
-The US Food and Drug Administration now approves about 700 generic drugs a year, more than ten times as many as in 1990, when approvals collapsed amid a bribery scandal in its generic drug office. More than three quarters of the marketed drug products in its database are generics. This dataset lists every product in Drugs@FDA, the FDA's database of approved drugs: 52,000 products with brand name, active ingredient, form, strength, company and whether it is still marketed, plus the number of applications first approved each year since 1985.
+Cocaine and methamphetamine are both approved prescription drugs in the United States. The US Food and Drug Administration now approves about 700 generic drugs a year, more than ten times as many as in 1990, when approvals collapsed amid a bribery scandal in its generic drug office. This dataset lists every product in Drugs@FDA, the FDA's database of approved drugs: 52,000 products with brand name, active ingredient, form, strength, company and whether it is still marketed, plus the number of applications first approved each year since 1985.
 
 ## What stands out
 

@@ -1,7 +1,7 @@
 {
   "name": "fda-approved-drugs",
   "title": "FDA-Approved Drugs (Drugs@FDA)",
-  "description": "Every drug product in Drugs@FDA, the US Food and Drug Administration's database of approved drugs: 52,000 products with brand name, active ingredient, form, strength, sponsor and marketing status, plus approvals per year since 1985. FDA now approves about 700 generic drugs a year, against 59 in 1990.",
+  "description": "Cocaine and methamphetamine are both approved prescription drugs in the United States. Every drug product in Drugs@FDA, the US Food and Drug Administration's database of approved drugs: 52,000 products with brand name, active ingredient, form, strength, sponsor and marketing status, plus approvals per year since 1985. FDA now approves about 700 generic drugs a year, against 59 in 1990.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
